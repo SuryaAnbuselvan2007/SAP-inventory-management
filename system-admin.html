@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock | Administrator Console</title>
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+<body class="auth-page">
+    <main class="admin-shell">
+        <a class="auth-brand" href="index.html">
+            <span class="brand-icon">S</span>
+            <span><strong>SmartStock</strong><small>SYSTEM ADMINISTRATION</small></span>
+        </a>
+        <div class="admin-heading">
+            <div>
+                <h1>Administrator Console</h1>
+                <p>Create and review system administrator profiles.</p>
+            </div>
+            <a class="settings-link" href="index.html#administration">Back to dashboard</a>
+        </div>
+
+        <section class="panel admin-form-panel">
+            <h2>Create administrator</h2>
+            <form id="adminForm" class="form-fields admin-fields">
+                <label>Full name<input name="name" autocomplete="name" required></label>
+                <label>Username<input name="username" autocomplete="username" minlength="3" required></label>
+                <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+                <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+                <button class="auth-submit" type="submit">Create administrator</button>
+            </form>
+            <p class="auth-message" id="adminMessage" role="status"></p>
+            <p class="form-note">Prototype only: administrator credentials are not authenticated or stored. Only name, username, and email are kept in this browser.</p>
+        </section>
+
+        <section class="panel admin-list-panel">
+            <div class="panel-heading">
+                <div><h2>Administrator profiles</h2><p>Profiles saved locally in this browser.</p></div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Full name</th><th>Username</th><th>Email</th></tr></thead>
+                    <tbody id="adminList"></tbody>
+                </table>
+            </div>
+            <p class="empty-state" id="emptyAdmins">No administrator profiles created yet.</p>
+        </section>
+    </main>
+    <script src="../javascript/system-admin.js"></script>
+</body>
+</html>

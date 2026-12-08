@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock | Enterprise Dashboard</title>
+
+    <link rel="stylesheet" href="../style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div class="brand-text">
+                <h2>SmartStock</h2>
+                <span>INVENTORY MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <div class="nav-label">MASTER DATA</div>
+
+            <a href="#materials" class="nav-item">
+                <span>▤</span> Materials
+            </a>
+
+            <a href="#vendors" class="nav-item">
+                <span>♙</span> Vendors
+            </a>
+
+            <div class="nav-label">PROCUREMENT</div>
+
+            <a href="#requisitions" class="nav-item">
+                <span>▧</span> Purchase Requisitions
+            </a>
+
+            <a href="#orders" class="nav-item">
+                <span>▣</span> Purchase Orders
+            </a>
+
+            <div class="nav-label">INVENTORY</div>
+
+            <a href="#inventory" class="nav-item">
+                <span>▦</span> Stock Overview
+            </a>
+
+            <a href="#goods-receipt" class="nav-item">
+                <span>↓</span> Goods Receipt
+            </a>
+
+            <a href="#goods-issue" class="nav-item">
+                <span>↑</span> Goods Issue
+            </a>
+
+            <a href="#warehouse" class="nav-item">
+                <span>▥</span> Warehouse
+            </a>
+
+            <div class="nav-label">ANALYTICS</div>
+
+            <a href="#reports" class="nav-item">
+                <span>▨</span> Reports
+            </a>
+
+            <a href="#alerts" class="nav-item">
+                <span>♢</span> Stock Alerts
+            </a>
+
+            <div class="nav-label">SYSTEM</div>
+
+            <a href="#administration" class="nav-item">
+                <span>⚙</span> Administration
+            </a>
+
+            <a href="#help" class="nav-item">
+                <span>?</span> Help Center
+            </a>
+
+            <a href="#about" class="nav-item">
+                <span>ⓘ</span> About
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status"></div>
+            System Operational
+            <span>Version 1.0.0</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="top-left">
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace / <strong>Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch"
+                           placeholder="Search current page...">
+                </div>
+
+                <button class="icon-btn" id="notificationBtn">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile" id="profileBtn">
+                    <div class="avatar">SA</div>
+                    <div class="profile-info">
+                        <strong id="profileName">System Admin</strong>
+                        <span id="profileRole">Administrator</span>
+                    </div>
+                    <span>⌄</span>
+                </div>
+
+            </div>
+
+            <div class="profile-menu" id="profileMenu">
+                <a href="#profile">My Profile</a>
+                <a href="#settings">Settings</a>
+                <a href="#about">About SmartStock</a>
+                <a href="account.html?logout=1" id="logoutLink">Logout</a>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard" id="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your inventory and procurement operations.</p>
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+            </div>
+
+            <!-- KPI CARDS -->
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Total Materials</span>
+                        <div class="kpi-icon blue">▤</div>
+                    </div>
+                    <h2>1,248</h2>
+                    <div class="kpi-bottom">
+                        <span class="positive">↑ 8.4%</span>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Total Stock Value</span>
+                        <div class="kpi-icon purple">₹</div>
+                    </div>
+                    <h2>₹24.8L</h2>
+                    <div class="kpi-bottom">
+                        <span class="positive">↑ 5.2%</span>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Purchase Orders</span>
+                        <div class="kpi-icon orange">▣</div>
+                    </div>
+                    <h2>86</h2>
+                    <div class="kpi-bottom">
+                        <span class="positive">↑ 12.6%</span>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Low Stock Items</span>
+                        <div class="kpi-icon red">⚠</div>
+                    </div>
+                    <h2>18</h2>
+                    <div class="kpi-bottom">
+                        <span class="negative">↑ 3 items</span>
+                        <span>require attention</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+            <div class="charts-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Inventory Movement</h3>
+                            <p>Goods receipt and goods issue overview</p>
+                        </div>
+
+                        <select id="movementPeriod">
+                            <option value="monthly">Last 6 months</option>
+                            <option value="weekly">Weekly</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="inventoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Procurement Overview</h3>
+                            <p>Purchase order status distribution</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container doughnut-container">
+                        <canvas id="purchaseChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ALERTS AND APPROVALS -->
+            <div class="information-grid">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Low Stock Alerts</h3>
+                            <p>Materials below their reorder level</p>
+                        </div>
+                        <a href="#alerts" class="view-link">View all →</a>
+                    </div>
+
+                    <div class="alert-list">
+
+                        <div class="alert-row">
+                            <div>
+                                <strong>MAT-1001</strong>
+                                <p>Steel Sheets</p>
+                            </div>
+                            <div class="alert-quantity">
+                                <strong>12</strong>
+                                <span>Min: 50</span>
+                            </div>
+                            <span class="status critical">Critical</span>
+                        </div>
+
+                        <div class="alert-row">
+                            <div>
+                                <strong>MAT-1008</strong>
+                                <p>Copper Wire</p>
+                            </div>
+                            <div class="alert-quantity">
+                                <strong>24</strong>
+                                <span>Min: 40</span>
+                            </div>
+                            <span class="status warning">Low Stock</span>
+                        </div>
+
+                        <div class="alert-row">
+                            <div>
+                                <strong>MAT-1015</strong>
+                                <p>Industrial Bolts</p>
+                            </div>
+                            <div class="alert-quantity">
+                                <strong>18</strong>
+                                <span>Min: 30</span>
+                            </div>
+                            <span class="status warning">Low Stock</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Pending Approvals</h3>
+                            <p>Purchase requisitions awaiting review</p>
+                        </div>
+                        <a href="#requisitions" class="view-link">View all →</a>
+                    </div>
+
+                    <div class="approval-list">
+
+                        <div class="approval-row">
+                            <div class="approval-icon">PR</div>
+                            <div class="approval-details">
+                                <strong>PR-2026-0041</strong>
+                                <span>Steel Sheets · ₹45,000</span>
+                            </div>
+                            <span class="status pending">Pending</span>
+                        </div>
+
+                        <div class="approval-row">
+                            <div class="approval-icon">PR</div>
+                            <div class="approval-details">
+                                <strong>PR-2026-0042</strong>
+                                <span>Copper Wire · ₹28,000</span>
+                            </div>
+                            <span class="status pending">Pending</span>
+                        </div>
+
+                        <div class="approval-row">
+                            <div class="approval-icon">PR</div>
+                            <div class="approval-details">
+                                <strong>PR-2026-0043</strong>
+                                <span>Machine Parts · ₹67,000</span>
+                            </div>
+                            <span class="status pending">Pending</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="panel transactions-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Latest inventory and purchasing activities</p>
+                    </div>
+
+                    <button class="export-btn" id="exportBtn">
+                        ↓ Export CSV
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="transactionTable">
+                        <thead>
+                            <tr>
+                                <th>Document ID</th>
+                                <th>Material</th>
+                                <th>Transaction Type</th>
+                                <th>Quantity</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>GR-2026-0012</td>
+                                <td>Steel Sheets</td>
+                                <td>Goods Receipt</td>
+                                <td class="quantity-in">+100 EA</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>GI-2026-0008</td>
+                                <td>Copper Wire</td>
+                                <td>Goods Issue</td>
+                                <td class="quantity-out">-25 KG</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>PO-2026-0034</td>
+                                <td>Industrial Bolts</td>
+                                <td>Purchase Order</td>
+                                <td>500 EA</td>
+                                <td>07 Dec 2026</td>
+                                <td><span class="status pending">Processing</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>GR-2026-0011</td>
+                                <td>Machine Parts</td>
+                                <td>Goods Receipt</td>
+                                <td class="quantity-in">+75 EA</td>
+                                <td>07 Dec 2026</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    Showing 4 sample transactions
+                </div>
+
+            </div>
+
+            <footer>
+                SmartStock © 2026 | Independent Educational ERP Simulation
+                <span>Built for Inventory & Procurement Management</span>
+            </footer>
+
+        </section>
+
+        <section class="dashboard module-view" id="moduleView" hidden>
+            <div class="page-heading">
+                <div>
+                    <h1 id="moduleTitle"></h1>
+                    <p id="moduleDescription"></p>
+                </div>
+                <div class="date-display" id="moduleDate"></div>
+            </div>
+            <div id="moduleContent"></div>
+            <footer>
+                SmartStock © 2026 | Independent Educational ERP Simulation
+                <span>Sample data is stored in this browser session only</span>
+            </footer>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../javascript/script.js"></script>
+
+</body>
+</html>

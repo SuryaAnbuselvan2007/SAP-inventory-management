@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock | User Access</title>
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <a class="auth-brand" href="index.html">
+            <span class="brand-icon">S</span>
+            <span><strong>SmartStock</strong><small>INVENTORY MANAGEMENT</small></span>
+        </a>
+
+        <section class="panel auth-panel">
+            <h1 id="authTitle">Welcome back</h1>
+            <p class="auth-intro" id="authDescription">Sign in to continue to your inventory workspace.</p>
+
+            <div class="auth-tabs" role="tablist" aria-label="Account options">
+                <button type="button" class="auth-tab active" data-auth-tab="login">Sign in</button>
+                <button type="button" class="auth-tab" data-auth-tab="register">Create account</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label>Username or email
+                    <input name="username" autocomplete="username" required>
+                </label>
+                <label>Email address
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Password
+                    <input name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <button class="auth-submit" type="submit">Sign in</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" hidden>
+                <label>Username
+                    <input name="username" autocomplete="username" minlength="3" required>
+                </label>
+                <label>Email address
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Password
+                    <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+                </label>
+                <button class="auth-submit" type="submit">Create account and continue</button>
+            </form>
+
+            <p class="auth-message" id="authMessage" role="status"></p>
+            <p class="form-note">Prototype only: this demo has no server-side authentication. Passwords are not saved.</p>
+        </section>
+
+        <a class="auth-back" href="index.html">Continue to dashboard demo</a>
+    </main>
+    <script src="../javascript/account.js"></script>
+</body>
+</html>
